@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+.btn {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  font-synthesis: none;
+
+  padding: 10px 20px;
+
+  background: #ffce22;
+  color: #1f2128;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 340px;
+  height: 40px;
+  border-radius: 4px;
+  border: none;
+}
+
+.btn:hover {
+  background: #ffd84d;
+  cursor: pointer;
+  transition: 150ms;
+}
+
+.btn:active {
+  background: #ffce22;
+}
