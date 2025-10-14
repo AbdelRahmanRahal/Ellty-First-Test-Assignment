@@ -1,0 +1,16 @@
+.checkbox-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+}
+
+/* There's a better way to do this but I need immediate results first */
+.checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0066ff;
+  cursor: pointer;
+}
