@@ -2,7 +2,8 @@
 
 .btn {
   font-family: "Montserrat", sans-serif;
-  font-size: 0.9rem;
+  font-size: 14px;
+  font-weight: 400;
   font-synthesis: none;
 
   padding: 10px 20px;

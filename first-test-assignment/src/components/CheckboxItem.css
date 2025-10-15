@@ -1,16 +1,92 @@
 .checkbox-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  cursor: pointer;
   font-family: "Montserrat", sans-serif;
-  font-size: 0.9rem;
+  font-size: 14px;
+  font-weight: 400;
+
+  display: flex;
+  width: 370px;
+  height: 42px;
+  margin: 0 21px;
+
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
 }
 
-/* There's a better way to do this but I need immediate results first */
-.checkbox-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #0066ff;
-  cursor: pointer;
+/* Hide native checkbox */
+.custom-checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Checkbox container */
+.custom-checkbox {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+}
+
+/* Base look (unchecked) */
+.custom-checkbox .checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border: 1px solid #cdcdcd;
+  border-radius: 6px;
+
+  transition: all 150ms ease-in-out;
+}
+
+/* Unchecked hover */
+.custom-checkbox:hover .checkmark {
+  border-color: #bdbdbd;
+
+  background-color: #ffffff;
+  background-image: url("/check-hover.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px;
+}
+
+/* Unchecked active */
+.custom-checkbox:active .checkmark {
+  border-color: #bdbdbd;
+  box-shadow: 0 0 0 4px rgba(80, 135, 248, 0.1);
+
+  background-color: #ffffff;
+  background-image: url("/check-active.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px;
+
+  transition: none;
+}
+
+/* Checked */
+.custom-checkbox input:checked + .checkmark {
+  border: none;
+
+  background-color: #2469f6;
+  background-image: url("/check.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px ;
+}
+
+/* Checked hover */
+.custom-checkbox:hover input:checked + .checkmark {
+  background-color: #5087F8;  
+}
+
+/* Checked active */
+.custom-checkbox:active input:checked + .checkmark {
+  background-color: #2469F6;
+  box-shadow: 0 0 0 4px rgba(80, 135, 248, 0.1);
 }

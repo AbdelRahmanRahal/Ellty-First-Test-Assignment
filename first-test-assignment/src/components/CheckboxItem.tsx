@@ -10,11 +10,14 @@ const CheckboxItem = ({ label, checked, onChange }: CheckboxItemProps) => {
   return (
     <label className="checkbox-item">
       <span>{label}</span>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-      />
+      <div className="custom-checkbox">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+        <span className="checkmark"></span>
+      </div>
     </label>
   )
 }
