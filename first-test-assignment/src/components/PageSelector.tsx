@@ -1,15 +1,36 @@
+import { useState } from "react"
 import CheckboxItem from "./CheckboxItem"
 
 interface PageSelectorProps {
-  pageCount: number;
+  pageCount: number
 }
 
-// SCAFFOLDING, NOT FUNCTIONAL
 const PageSelector = ({ pageCount }: PageSelectorProps) => {
+  const [checkedPages, setCheckedPages] = useState<number[]>([])
+  const allChecked = checkedPages.length === pageCount
+
+  const handleAllChange = () => {
+    if (allChecked) {
+      setCheckedPages([])
+    } else {
+      setCheckedPages(Array.from({ length: pageCount }, (_, i) => i + 1))
+    }
+  }
+
+  const handlePageChange = (page: number) => {
+    setCheckedPages((prev) =>
+      prev.includes(page) ? prev.filter((p) => p !== page) : [...prev, page]
+    )
+  }
+
   return (
     <div>
       <div>
-        <CheckboxItem label="All pages" checked={false} onChange={() => {}} />
+        <CheckboxItem
+          label="All pages"
+          checked={allChecked}
+          onChange={handleAllChange}
+        />
       </div>
       ---
       <div>
@@ -17,8 +38,8 @@ const PageSelector = ({ pageCount }: PageSelectorProps) => {
           <CheckboxItem
             key={page}
             label={`Page ${page}`}
-            checked={false}
-            onChange={() => {}}
+            checked={checkedPages.includes(page)}
+            onChange={() => handlePageChange(page)}
           />
         ))}
       </div>
