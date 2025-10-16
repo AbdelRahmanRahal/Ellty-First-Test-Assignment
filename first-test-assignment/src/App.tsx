@@ -6,12 +6,8 @@ import PageSelector from "./components/PageSelector"
 function App() {
   return (
     <>
-      <div className="container">
-        <div className="card">
-          <PageSelector pageCount={6} />
-          <Button>Done</Button>
-        </div>
-      </div>
+      <PageSelector pageCount={6} />
+      <Button>Done</Button>
     </>
   )
 }

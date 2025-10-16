@@ -1,5 +1,6 @@
 import { useState } from "react"
 import CheckboxItem from "./CheckboxItem"
+import "./PageSelector.css"
 
 interface PageSelectorProps {
   pageCount: number
@@ -24,16 +25,14 @@ const PageSelector = ({ pageCount }: PageSelectorProps) => {
   }
 
   return (
-    <div>
-      <div>
-        <CheckboxItem
-          label="All pages"
-          checked={allChecked}
-          onChange={handleAllChange}
-        />
-      </div>
-      ---
-      <div>
+    <div className="page-selector-container">
+      <CheckboxItem
+        label="All pages"
+        checked={allChecked}
+        onChange={handleAllChange}
+      />
+      <hr className="separator" />
+      <div className="page-selector">
         {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
           <CheckboxItem
             key={page}
@@ -43,7 +42,7 @@ const PageSelector = ({ pageCount }: PageSelectorProps) => {
           />
         ))}
       </div>
-      ---
+      <hr className="separator" />
     </div>
   )
 }
