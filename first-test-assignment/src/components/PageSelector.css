@@ -11,7 +11,7 @@
   flex-direction: column;
 
   height: 164px;
-  
+
   overflow-y: scroll;
   scrollbar-width: none; /* Firefox (mine :D) */
   -ms-overflow-style: none; /* Edge */

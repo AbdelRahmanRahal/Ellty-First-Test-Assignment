@@ -79,16 +79,16 @@
   background-image: url("/check.svg");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 18px ;
+  background-size: 18px;
 }
 
 /* Checked hover */
 .custom-checkbox:hover input:checked + .checkmark {
-  background-color: #5087F8;  
+  background-color: #5087f8;
 }
 
 /* Checked active */
 .custom-checkbox:active input:checked + .checkmark {
-  background-color: #2469F6;
+  background-color: #2469f6;
   box-shadow: 0 0 0 4px rgba(80, 135, 248, 0.1);
 }
